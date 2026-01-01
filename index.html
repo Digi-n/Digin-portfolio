@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Mechanical Engineer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- FIXED UI LAYER (OUTSIDE ALL SECTIONS) -->
+<div id="ui-fixed">
+  <div class="theme-switch">
+    <input type="checkbox" id="themeToggle">
+    <label for="themeToggle">
+      <span class="icon sun">☀️</span>
+      <span class="icon moon">🌙</span>
+      <span class="slider"></span>
+    </label>
+  </div>
+</div>
+
+<!-- THEME FX LAYERS -->
+<div id="starsLayer"></div>
+<div id="sunriseLayer"></div>
+
+
+<!-- HERO -->
+<section class="hero reveal">
+  <div class="hero-content glass">
+    
+    <!-- PROFILE IMAGE -->
+    <div class="profile-wrap">
+      <img src="profile.jpg" alt="Profile" class="profile-img">
+    </div>
+
+    <h1>Engineering Meets Automation</h1>
+    <h2>Mechanical Engineer · Revit MEP · Automation</h2>
+    <p>
+      Mechanical Engineer with 1 year of industrial experience at JBM Automotive,
+      specializing in Revit MEP, AutoCAD, Fusion 360, and custom Discord automation.
+    </p>
+
+    <div class="buttons">
+      <a href="#skills" class="btn primary glow">View Skills</a>
+      <a href="resume.pdf" download class="btn glow">Download Resume</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section glass hover-card reveal">
+  <h3>About Me</h3>
+  <p>
+    Mechanical Engineering graduate with industry experience at JBM Automotive, Hosur.
+    Skilled in Revit MEP, AutoCAD, Fusion 360, and automation-based solutions
+    including Discord bot and server development.
+  </p>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section glass hover-card reveal">
+  <h3>Experience</h3>
+  <h4>JBM Automotive – Hosur</h4>
+  <span class="muted">Mechanical Engineer | 1 Year</span>
+  <ul>
+    <li>Manufacturing & production exposure</li>
+    <li>Quality standards & shop-floor operations</li>
+    <li>Engineering documentation workflows</li>
+  </ul>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section glass grid reveal">
+  <div class="hover-card">
+    <h3>Mechanical & Design</h3>
+    <ul>
+      <li>Revit MEP (HVAC & Plumbing)</li>
+      <li>AutoCAD – 2D Drafting</li>
+      <li>Fusion 360 – 3D Modeling</li>
+    </ul>
+  </div>
+
+  <div class="hover-card reveal delay">
+    <h3>Automation & Tech</h3>
+    <ul>
+      <li>Custom Discord Bot Development</li>
+      <li>Discord Server Design</li>
+      <li>Python (discord.py)</li>
+    </ul>
+  </div>
+</section>
+<!-- POSTER GRID SECTION -->
+<section class="section reveal">
+  <h3>Poster Design Grid</h3>
+
+  <div class="poster-grid-editorial">
+
+    <div class="poster-tile">
+      <img src="posters/p1.jpg" class="color-source">
+    </div>
+
+    <div class="poster-tile tall">
+      <img src="posters/p2.jpg" class="color-source">
+    </div>
+
+    <div class="poster-tile wide">
+      <img src="posters/p3.jpg" class="color-source">
+    </div>
+
+    <div class="poster-tile">
+      <img src="posters/p4.jpg" class="color-source">
+    </div>
+
+    <div class="poster-tile">
+      <img src="posters/p5.jpg" class="color-source">
+    </div>
+
+    <div class="poster-tile tall">
+      <img src="posters/p6.jpg" class="color-source">
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="section glass hover-card contact reveal">
+  <h3>Contact</h3>
+  <p>📍 Kerala, India</p>
+  <p>📧 diginprasad.official@gmail.com</p>
+  <p>💼 Open for full-time, freelance & contract work</p>
+</section>
+<!-- AUDIO -->
+<audio id="audio">
+  <source src="audio/song.mp3" type="audio/mp3">
+</audio>
+
+<div class="ui-player glass reveal">
+  <div class="ui-album">
+    <img id="albumArt" src="posters/cover.jpg" alt="Song Cover">
+  </div>
+
+  <div class="ui-controls">
+    <div class="ui-ring">
+      <button id="playBtn" class="ui-play">▶</button>
+    </div>
+    <p class="ui-time" id="trackStatus">Click play</p>
+  </div>
+</div>
+
+<script>
+  const toggle = document.getElementById("themeToggle");
+  const starsLayer = document.getElementById("starsLayer");
+  const sunriseLayer = document.getElementById("sunriseLayer");
+
+  toggle.addEventListener("change", () => {
+    document.body.classList.add("theme-transition");
+
+    const isLight = toggle.checked;
+    document.body.classList.toggle("light", isLight);
+
+    // Background FX
+    if (!isLight) {
+      for (let i = 0; i < 6; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.top = Math.random() * window.innerHeight + "px";
+        star.style.left = Math.random() * window.innerWidth + "px";
+        starsLayer.appendChild(star);
+        setTimeout(() => star.remove(), 1600);
+      }
+    } else {
+      const sun = document.createElement("div");
+      sun.className = "sun";
+      sunriseLayer.appendChild(sun);
+      setTimeout(() => sun.remove(), 2200);
+    }
+
+    // Remove transition helper
+    setTimeout(() => {
+      document.body.classList.remove("theme-transition");
+    }, 600);
+  });
+</script>
+
+<script>
+  const reveals = document.querySelectorAll(".reveal");
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    },
+    {
+      threshold: 0.15
+    }
+  );
+
+  reveals.forEach(reveal => observer.observe(reveal));
+</script>
+<script>
+  const cards = document.querySelectorAll(".tilt-card");
+
+  cards.forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / centerY) * 10;
+      const rotateY = ((x - centerX) / centerX) * -10;
+
+      card.style.transform =
+        `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.04)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform =
+        "rotateX(0deg) rotateY(0deg) scale(1)";
+    });
+  });
+</script>
+<!-- CURSOR FOLLOWER -->
+<canvas id="particle-cursor"></canvas>
+<!-- CUSTOM CURSOR -->
+<div class="cursor-dot"></div>
+<script>
+  const dot = document.querySelector(".cursor-dot");
+ 
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let ringX = mouseX;
+  let ringY = mouseY;
+
+  document.addEventListener("mousemove", e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    dot.style.left = mouseX + "px";
+    dot.style.top = mouseY + "px";
+  });
+
+  function animate() {
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+
+    ring.style.left = ringX + "px";
+    ring.style.top = ringY + "px";
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+
+  /* SCALE ON INTERACTIVE ELEMENTS */
+  document.querySelectorAll(
+    "a, button, .poster-tile, .glass, .hover-card"
+  ).forEach(el => {
+    el.addEventListener("mouseenter", () => {
+      document.body.classList.add("cursor-hover");
+    });
+    el.addEventListener("mouseleave", () => {
+      document.body.classList.remove("cursor-hover");
+    });
+  });
+</script>
+
+
+</body>
+</html>
+<script>
+  document.querySelectorAll(".ui-play").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.textContent = btn.textContent === "▶" ? "⏸" : "▶";
+    });
+  });
+</script>
+<script>
+  const audio = document.getElementById("audio");
+  const playBtn = document.getElementById("playBtn");
+  const ring = document.querySelector(".ui-ring");
+  const status = document.getElementById("trackStatus");
+
+  playBtn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play();
+      playBtn.textContent = "⏸";
+      status.textContent = "Now Playing";
+    } else {
+      audio.pause();
+      playBtn.textContent = "▶";
+      status.textContent = "Paused";
+    }
+  });
+
+  audio.addEventListener("timeupdate", () => {
+    const progress = (audio.currentTime / audio.duration) * 360;
+    ring.style.background =
+      `radial-gradient(circle, #000 55%, transparent 56%),
+       conic-gradient(#8b5cf6 ${progress}deg, rgba(255,255,255,0.15) 0deg)`;
+  });
+
+  audio.addEventListener("ended", () => {
+    playBtn.textContent = "▶";
+    status.textContent = "Finished";
+  });
+</script>
+<script>
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let currentX = mouseX;
+  let currentY = mouseY;
+
+  document.addEventListener("mousemove", e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animateCursor() {
+    currentX += (mouseX - currentX) * 0.08;
+    currentY += (mouseY - currentY) * 0.08;
+
+    cursor.style.transform =
+      `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
+
+    requestAnimationFrame(animateCursor);
+  }
+
+  animateCursor();
+
+  /* Disable on touch devices */
+  if ("ontouchstart" in window) {
+    cursor.style.display = "none";
+  }
+</script>
+<script>
+  document.querySelectorAll("button, .glass, .hover-card").forEach(el => {
+    el.addEventListener("mouseenter", () => {
+      cursor.style.transform += " scale(1.3)";
+    });
+
+    el.addEventListener("mouseleave", () => {
+      cursor.style.transform =
+        cursor.style.transform.replace(" scale(1.3)", "");
+    });
+  });
+</script>
+<script>
+  const canvas = document.getElementById("particle-cursor");
+  const ctx = canvas.getContext("2d");
+
+  let w, h;
+  let particles = [];
+  let mouse = { x: 0, y: 0 };
+
+  // default purple
+  let targetColor = { r: 139, g: 92, b: 246 };
+  let currentColor = { ...targetColor };
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  document.addEventListener("mousemove", e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+
+    // spawn particles
+    for (let i = 0; i < 2; i++) {
+      particles.push({
+        x: mouse.x,
+        y: mouse.y,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        life: 1
+      });
+    }
+
+    detectPosterColor(e.clientX, e.clientY);
+  });
+
+ 
