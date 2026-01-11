@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Creative Engineer</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+  <div class="noise-overlay"></div>
+  <div class="cursor"></div>
+
+  <!-- THEME TOGGLE BUTTON -->
+  <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Dark/Light Mode">
+    <svg class="sun-and-moon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+      <mask class="moon" id="moon-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="white" />
+        <circle cx="24" cy="10" r="6" fill="black" />
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor" />
+      <g class="sun-beams" stroke="currentColor">
+        <line x1="12" y1="1" x2="12" y2="3" />
+        <line x1="12" y1="21" x2="12" y2="23" />
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+        <line x1="1" y1="12" x2="3" y2="12" />
+        <line x1="21" y1="12" x2="23" y2="12" />
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+      </g>
+    </svg>
+  </button>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+
+    <!-- LEFT: POLAROID LAYOUT -->
+    <div class="hero-left">
+      <!-- Decorative Elements -->
+      <div class="sticker absolute" style="top: -50px; left: 0; transform: rotate(-15deg);">About Me</div>
+      <div class="handwritten absolute"
+        style="bottom: 50px; right: -20px; color: var(--accent-color); font-size: 3rem; transform: rotate(-10deg);">
+        Designer.<br>Illustrator.</div>
+
+      <div class="polaroid">
+        <div class="tape"></div>
+        <img src="profile.jpg" alt="Profile Picture">
+        <div class="flex-center"
+          style="justify-content: space-between; margin-top: 10px; font-family: var(--font-hand); color: #333;">
+          <span style="font-size: 1.5rem;">23 YEARS</span>
+          <span style="font-size: 1.2rem; color: var(--accent-color);">IN</span>
+        </div>
+      </div>
+
+      <!-- Floating icons/symbols -->
+      <svg class="absolute" width="50" height="50" style="top: 20px; right: -40px; fill: var(--accent-color);"
+        viewBox="0 0 24 24">
+        <path
+          d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+
+    </div>
+
+    <!-- RIGHT: TEXT CONTENT -->
+    <div class="hero-right">
+      <h1 class="big-title block-text">HI!!</h1>
+
+      <div class="intro-text">
+        <h3 class="block-text" style="font-size: 1.5rem; margin-bottom: 1rem;">My name is Digin Prasad</h3>
+        <p>
+          I'm a Mechanical Engineer & Creative Developer based in India.
+          <br><br>
+          <span class="handwritten" style="font-size: 1.4rem; color: #ccc;">Ever since I remember...</span>
+          I've always had a special interest in visual communication and automation.
+          From complex Revit models to custom Discord bots, I live to discover and experience creative ways to express
+          myself.
+        </p>
+
+        <div style="margin-top: 2rem;">
+          <a href="resume.pdf" class="sticker"
+            style="text-decoration: none; transform: rotate(2deg); cursor: pointer;">Download Resume</a>
+        </div>
+      </div>
+
+      <!-- Decorative L shape from reference -->
+      <div class="absolute"
+        style="bottom: 10%; right: 10%; width: 50px; height: 50px; border-bottom: 5px solid white; border-right: 5px solid white;">
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION: CARDS LAYOUT -->
+  <section id="skills" class="relative flex-center"
+    style="flex-direction: column; background: var(--section-bg); min-height: 100vh; padding-top: 100px; transition: background 0.3s ease;">
+
+    <div class="skills-header" style="text-align: center; margin-bottom: 4rem; z-index: 2;">
+      <h2 class="block-text" style="font-size: 5rem; color: var(--heading-color); margin-bottom: 1rem;">SKILLS</h2>
+      <p
+        style="font-family: var(--font-body); max-width: 600px; margin: 0 auto; opacity: 0.8; line-height: 1.5; color: var(--text-color);">
+        Mechanical Engineer with experience in plant maintenance, MEP design tools, and modern digital systems including
+        Discord server and bot development.
+      </p>
+    </div>
+
+    <div class="skills-container-grid">
+
+      <!-- CARD 1: MEP & Design -->
+      <div class="skill-card">
+        <div class="card-header">
+          <h3 class="block-text">MEP & Design</h3>
+        </div>
+        <div class="card-body">
+          <div class="skill-group">
+            <h4>MEP & Drafting Tools</h4>
+            <p><span class="glow-dot"></span>Revit MEP</p>
+            <p><span class="glow-dot"></span>AutoCAD 2D / 3D</p>
+            <p><span class="glow-dot"></span>Fusion 360</p>
+          </div>
+          <div class="skill-group">
+            <h4>Core Competencies</h4>
+            <p><span class="glow-dot"></span>MEP Drawings & Layouts</p>
+            <p><span class="glow-dot"></span>Basic BIM Workflow</p>
+          </div>
+          <p class="micro-text">Trained in Revit MEP with practical project-based learning</p>
+        </div>
+      </div>
+
+      <!-- CARD 2: Technical / Development -->
+      <div class="skill-card main-card"> <!-- Slightly bigger or highlighted -->
+        <div class="card-header">
+          <h3 class="block-text">Development</h3>
+        </div>
+        <div class="card-body">
+          <div class="skill-group">
+            <h4>Automation & Bots</h4>
+            <p><span class="glow-dot"></span>Discord.py & Discord.js</p>
+            <p><span class="glow-dot"></span>Bot Logic & Automation</p>
+            <p><span class="glow-dot"></span>Event System Design</p>
+          </div>
+          <div class="skill-group">
+            <h4>Tech Stack</h4>
+            <p><span class="glow-dot"></span>Python</p>
+            <p><span class="glow-dot"></span>Node.js (Intermediate)</p>
+            <p><span class="glow-dot"></span>Git / GitHub</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3: Creative & Community -->
+      <div class="skill-card">
+        <div class="card-header">
+          <h3 class="block-text">Community</h3>
+        </div>
+        <div class="card-body">
+          <div class="skill-group">
+            <h4>Management</h4>
+            <p><span class="glow-dot"></span>Discord Community Management</p>
+            <p><span class="glow-dot"></span>Server Design & Branding</p>
+          </div>
+          <div class="skill-group">
+            <h4>Engagement</h4>
+            <p><span class="glow-dot"></span>Mini-Games & Systems</p>
+            <p><span class="glow-dot"></span>Event Planning (RP/Economy)</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE SECTION: BLUEPRINT STYLE -->
+  <section id="experience" class="blueprint-section">
+    <div class="paper-sheet">
+      <div class="paper-content">
+        <h3 class="handwritten"
+          style="font-size: 2.5rem; border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px;">
+          Experience Log</h3>
+
+        <div class="job-entry">
+          <h4 class="block-text" style="font-size: 1.5rem;">JBM Automotive</h4>
+          <span class="handwritten" style="color: var(--accent-color);">Hosur / Mechanical Engineer</span>
+          <p style="margin-top: 10px; font-family: monospace;">
+            > Manufacturing & production exposure<br>
+            > Quality standards & shop-floor operations<br>
+            > Engineering documentation workflows
+          </p>
+        </div>
+
+        <div class="tape" style="top: -15px; left: 40%;"></div>
+        <div class="tape" style="bottom: -15px; right: 20%; transform: rotate(10deg);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D WORK GALLERY -->
+  <section id="work" class="gallery-section">
+    <h2 class="handwritten"
+      style="font-size: 4rem; text-align: center; margin-bottom: 3rem; color: #fff; text-shadow: 4px 4px 0px #000;">
+      Visual Works</h2>
+
+    <div class="gallery-grid">
+      <!-- Poster Tiles -->
+      <div class="gallery-item">
+        <div class="tape-corner"></div>
+        <img src="posters/p1.jpg" alt="Poster 1">
+      </div>
+      <div class="gallery-item">
+        <div class="tape-corner" style="top:auto; bottom: -8px; transform: rotate(-5deg);"></div>
+        <img src="posters/p2.jpg" alt="Poster 2">
+      </div>
+      <div class="gallery-item">
+        <img src="posters/p3.jpg" alt="Poster 3">
+      </div>
+      <div class="gallery-item">
+        <div class="tape-corner"></div>
+        <img src="posters/p4.jpg" alt="Poster 4">
+      </div>
+      <div class="gallery-item">
+        <img src="posters/p5.jpg" alt="Poster 5">
+      </div>
+      <div class="gallery-item">
+        <div class="tape-corner" style="left: auto; right: 10px; transform: rotate(15deg);"></div>
+        <img src="posters/p6.jpg" alt="Poster 6">
+      </div>
+      <div class="gallery-item">
+        <img src="posters/p7.jpg" alt="Poster 7">
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <section class="flex-center footer-section">
+    <div>
+      <h2 class="block-text" style="font-size: 5rem; line-height: 1;">LET'S<br>WORK</h2>
+      <div class="links" style="margin-top: 2rem;">
+        <a href="mailto:diginprasad.official@gmail.com" class="sticker hover-grow">Email Me</a>
+      </div>
+      <p style="margin-top: 2rem; opacity: 0.5;">&copy; 2024 Digin Prasad</p>
+    </div>
+  </section>
+
+
+  <script>
+    // REGISTER SCROLLTRIGGER
+    gsap.registerPlugin(ScrollTrigger);
+
+    // CUSTOM CURSOR
+    const cursor = document.querySelector('.cursor');
+    document.addEventListener('mousemove', (e) => {
+      gsap.to(cursor, {
+        x: e.clientX,
+        y: e.clientY,
+        duration: 0.1,
+        ease: "power2.out"
+      });
+    });
+
+    // HERO ANIMATIONS (On Load)
+    const tl = gsap.timeline();
+
+    tl.from(".polaroid", {
+      y: 100,
+      opacity: 0,
+      rotation: 10,
+      duration: 1.5,
+      ease: "power3.out"
+    })
+      .from(".big-title", {
+        x: 50,
+        opacity: 0,
+        scale: 0.8,
+        duration: 1,
+        ease: "back.out(1.7)"
+      }, "-=1")
+      .from(".sticker, .intro-text", {
+        y: 30,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.8,
+        ease: "power2.out"
+      }, "-=0.5");
+
+    // SKILLS SECTION ANIMATION
+    const skillCards = gsap.utils.toArray(".skill-card");
+
+    gsap.from(skillCards, {
+      scrollTrigger: {
+        trigger: "#skills",
+        start: "top 70%",
+        toggleActions: "play none none reverse"
+      },
+      y: 100,
+      opacity: 0,
+      stagger: 0.2,
+      duration: 1,
+      ease: "power3.out"
+    });
+
+    // Animate Glow Dots
+    gsap.utils.toArray(".glow-dot").forEach((dot) => {
+      gsap.to(dot, {
+        boxShadow: "0 0 20px var(--accent-color)",
+        repeat: -1,
+        yoyo: true,
+        duration: 1.5,
+        ease: "sine.inOut"
+      });
+    });
+
+    // EXPERIENCE SECTION ANIMATION
+    gsap.from(".paper-sheet", {
+      scrollTrigger: {
+        trigger: "#experience",
+        start: "top 75%",
+        end: "top 40%",
+        scrub: 1
+      },
+      x: -100,
+      rotation: -5,
+      opacity: 0.5
+    });
+
+    // GALLERY ANIMATION: THROWN PHOTOS EFFECT
+    gsap.utils.toArray(".gallery-item").forEach((item, i) => {
+      // Set random initial properties for that "messy pile" look before they animate in
+      // actually we do this in the tween 'from' 
+
+      gsap.from(item, {
+        scrollTrigger: {
+          trigger: "#work",
+          start: "top 60%"
+        },
+        y: 500, // Check comes from bottom
+        x: () => Math.random() * 400 - 200, // Random X direction
+        rotation: () => Math.random() * 90 - 45, // Random chaotic rotation
+        opacity: 0,
+        duration: 1.2,
+        ease: "power4.out",
+        delay: i * 0.1 // Stagger
+      });
+
+      // Apply a permanent slight random rotation to each item so they aren't perfectly straight
+      gsap.set(item, { rotation: Math.random() * 10 - 5 });
+    });
+
+    // PARALLAX EFFECT ON HERO
+    gsap.to(".hero-left", {
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: true
+      },
+      y: 100
+    });
+
+    // THEME TOGGLE LOGIC
+    const toggleBtn = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Check local storage
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      body.setAttribute('data-theme', 'light');
+      // Icon handled by CSS
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      const currentTheme = body.getAttribute('data-theme');
+      if (currentTheme === 'light') {
+        body.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        body.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      }
+
+      // Button animation (GSAP Wiggle) - Keep this for extra juice
+      gsap.fromTo(toggleBtn,
+        { rotation: 0, scale: 0.8 },
+        { rotation: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }
+      );
+    });
+
+  </script>
+</body>
+
+</html>
+```

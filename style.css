@@ -1,0 +1,644 @@
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;700;900&family=Rock+Salt&family=Syne:wght@800&display=swap');
+
+:root {
+    --bg-color: #0a0a0a;
+    --text-color: #f0f0f0;
+    --accent-color: #ff0055;
+    /* Hot pink/red from reference */
+    --sticker-bg: #ffffff;
+    --sticker-text: #000000;
+    --font-block: 'Syne', sans-serif;
+    /* For "HI!!" */
+    --font-hand: 'Permanent Marker', cursive;
+    /* For "About Me" */
+    --font-body: 'Inter', sans-serif;
+    --font-rough: 'Rock Salt', cursive;
+
+    --rotation-1: 3deg;
+    --rotation-2: -2deg;
+
+    /* Semantic Variables (Dark Default) */
+    --card-bg: rgba(20, 20, 20, 0.6);
+    --card-border: #333;
+    --heading-color: #fff;
+    --text-muted: #ccc;
+    --section-bg: #0f0f0f;
+}
+
+[data-theme="light"] {
+    --bg-color: #e0e0e0;
+    --text-color: #111;
+    --accent-color: #ff0055;
+    --sticker-bg: #1a1a1a;
+    --sticker-text: #ffffff;
+
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: #ccc;
+    --heading-color: #000;
+    --text-muted: #555;
+    --section-bg: #dadada;
+
+    /* Specific Section Overrides for Light Mode */
+    --bg-blueprint: #f4f4f4;
+    --grid-blueprint: #ddd;
+    --bg-gallery: #e5e5e5;
+    --bg-footer: #f0f0f0;
+}
+
+:root {
+    /* ... previous variables ... */
+    /* Add default dark mode values for new section variables to match existing hardcodes */
+    --bg-blueprint: #050505;
+    --grid-blueprint: #1a1a1a;
+    --bg-gallery: #080808;
+    --bg-footer: #000000;
+}
+
+/* THEME TOGGLE BUTTON */
+.theme-toggle-btn {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: transparent;
+    /* Clean look */
+    color: var(--sticker-text);
+    border: none;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    /* Removed default box-shadow for cleaner look, added hover glow */
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.1);
+    /* dropshadow glow */
+    filter: drop-shadow(0 0 5px var(--accent-color));
+}
+
+/* SVG ANIMATIONS */
+.sun-and-moon> :is(.moon, .sun, .sun-beams) {
+    transform-origin: center center;
+}
+
+.sun-and-moon> :is(.moon, .sun) {
+    fill: var(--text-color);
+    /* Matches theme text */
+}
+
+.theme-toggle-btn:hover>.sun-and-moon> :is(.moon, .sun) {
+    fill: var(--accent-color);
+    /* Hover accent */
+}
+
+.sun-and-moon>.sun-beams {
+    stroke: var(--text-color);
+    stroke-width: 2px;
+    transition: transform 0.5s cubic-bezier(0.5, 1.25, 0.75, 1.25), opacity 0.5s ease;
+}
+
+.theme-toggle-btn:hover>.sun-and-moon>.sun-beams {
+    stroke: var(--accent-color);
+}
+
+/* LIGHT MODE STATE (Sun) */
+/* By default (Dark Mode) we want it to look like a SUN? 
+   Wait, if it's DARK mode, user expects to see a MOON to indicate "Dark Mode is active" or a SUN to "Switch to Light"?
+   Standard convention: 
+   - Feature is "Dark Mode" -> Show Moon.
+   - Feature is "Light Mode" -> Show Sun.
+   Let's align with the previous solid text button:
+   - Dark Mode Active -> Showed Sun (to switch to light?). Actually earlier code showed Sun for Dark mode (??).
+   Let's simplify:
+   - Dark Mode Background -> Icon should be SUN (representing "Switch to Light") or MOON (representing "Current State")?
+   - Usually: Icon represents the TARGET state. 
+     - If Dark, show Sun (Click to go Light).
+     - If Light, show Moon (Click to go Dark).
+*/
+
+/* Styles when data-theme="light" (Light Mode is Active) -> Target is Dark -> Show Moon */
+[data-theme="light"] .sun-and-moon>.sun {
+    transform: scale(1);
+    /* Sun circle is visible */
+}
+
+[data-theme="light"] .sun-and-moon>.sun-beams {
+    transform: rotate(0deg);
+    opacity: 0;
+    /* Hide beams for moon */
+}
+
+[data-theme="light"] .sun-and-moon>.moon>circle {
+    transform: translateX(-7px);
+    /* Move mask to create crescent */
+    transition: transform 0.5s cubic-bezier(0, 0, 0, 1);
+}
+
+/* Styles when data-theme NOT light (Dark Mode is Active) -> Target is Light -> Show Sun */
+/* Note: Our CSS default is DARK. So we style for SUN here as default */
+
+.sun-and-moon>.sun {
+    transform: scale(1);
+    transition: transform 0.5s cubic-bezier(0.5, 1.5, 0.75, 1.25);
+}
+
+.sun-and-moon>.sun-beams {
+    transform: rotate(45deg);
+    /* Start rotated */
+    opacity: 1;
+    /* Show beams */
+}
+
+.sun-and-moon>.moon>circle {
+    transform: translateX(10px);
+    /* Move mask out of way */
+    transition: transform 0.5s cubic-bezier(0, 0, 0, 1);
+}
+
+/* Override for LIGHT theme to animate TO Moon */
+[data-theme="light"] .sun-and-moon>.sun-beams {
+    transform: rotate(-45deg);
+    /* Rotate beams as they fade out */
+    opacity: 0;
+}
+
+[data-theme="light"] .sun-and-moon>.sun {
+    transform: scale(1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: none;
+}
+
+/* NOISE TEXTURE OVERLAY */
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* UTILITIES */
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.relative {
+    position: relative;
+}
+
+.absolute {
+    position: absolute;
+}
+
+/* SCRAPBOOK ELEMENTS */
+.sticker {
+    background: var(--sticker-bg);
+    color: var(--sticker-text);
+    padding: 0.5rem 1rem;
+    font-family: var(--font-hand);
+    text-transform: uppercase;
+    font-weight: bold;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    transform: rotate(var(--rotation-1));
+    display: inline-block;
+    border: 2px solid #000;
+}
+
+.tape {
+    position: absolute;
+    width: 100px;
+    height: 30px;
+    background-color: rgba(255, 255, 255, 0.4);
+    transform: rotate(-35deg);
+    top: -10px;
+    left: 50%;
+    backdrop-filter: blur(2px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.polaroid {
+    background: linear-gradient(to bottom, #f0f0f0 0%, #e0e0e0 100%);
+    padding: 15px 15px 60px 15px;
+    box-shadow: 5px 10px 20px rgba(0, 0, 0, 0.4);
+    transform: rotate(var(--rotation-2));
+    transition: transform 0.3s ease;
+    width: fit-content;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.02);
+    z-index: 20;
+}
+
+.polaroid img {
+    border: 1px solid #ccc;
+    width: 250px;
+    height: 300px;
+    /* Fixed aspect ratio for polaroid feel */
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.2);
+    /* Black and white photo effect from reference */
+}
+
+.handwritten {
+    font-family: var(--font-hand);
+    color: var(--sticker-bg);
+}
+
+.block-text {
+    font-family: var(--font-block);
+    text-transform: uppercase;
+    line-height: 0.85;
+}
+
+/* SECTIONS */
+section {
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+}
+
+/* HERO SPECIFICS */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.hero-left {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.big-title {
+    font-size: 8rem;
+    font-weight: 900;
+    color: var(--sticker-bg);
+    position: relative;
+}
+
+.intro-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-top: 2rem;
+    margin-left: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    /* subtle glass */
+    padding: 1.5rem;
+    border-left: 3px solid var(--accent-color);
+}
+
+/* SCROLL TRIGGER ANIMATION CLASSES */
+.reveal-text {
+    overflow: hidden;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 100px;
+    }
+
+    .big-title {
+        font-size: 5rem;
+    }
+
+    .hero-right {
+        align-items: center;
+    }
+
+    .intro-text {
+        margin-left: 0;
+    }
+}
+
+/* SKILLS SECTION */
+/* SKILLS SECTION: CARDS */
+.skills-container-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    padding: 0 2rem;
+}
+
+.skill-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    padding: 2rem;
+    border-radius: 15px;
+    flex: 1;
+    min-width: 300px;
+    max-width: 380px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-color);
+    box-shadow: 0 15px 40px rgba(255, 0, 85, 0.2);
+}
+
+.skill-card.main-card {
+    border-color: var(--card-border);
+    background: var(--card-bg);
+    /* Main card can share same bg or slightly different if needed, 
+       but for theme switching simplicity, same is safe. 
+       Or define --card-bg-highlight */
+    border-width: 2px;
+}
+
+.card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1rem;
+}
+
+/* Removed .card-icon styles as requested */
+
+.card-header h3 {
+    font-size: 1.4rem;
+    /* Reduced to fit 'DEVELOPMENT' */
+    color: var(--heading-color);
+    margin: 0;
+    line-height: 1;
+    overflow-wrap: normal;
+    /* Allow it to fit if possible, avoid forced break if font is small enough */
+    letter-spacing: -1px;
+    /* Tighter tracking for the block font */
+    width: 100%;
+}
+
+.skill-group {
+    margin-bottom: 1.5rem;
+}
+
+.skill-group h4 {
+    color: var(--accent-color);
+    font-family: var(--font-body);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.skill-group p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.glow-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.micro-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 2rem;
+    font-style: italic;
+    border-top: 1px dashed var(--card-border);
+    padding-top: 1rem;
+}
+
+/* BLUEPRINT SECTION */
+.blueprint-section {
+    background-color: var(--bg-blueprint);
+    background-image:
+        linear-gradient(var(--grid-blueprint) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-blueprint) 1px, transparent 1px);
+    background-size: 40px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.paper-sheet {
+    background: #fdfbf7;
+    color: #111;
+    width: 100%;
+    max-width: 600px;
+    min-height: 400px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transform: rotate(1deg);
+    position: relative;
+}
+
+.paper-content {
+    border: 1px solid #111;
+    padding: 2rem;
+    height: 100%;
+    position: relative;
+}
+
+/* CONTACT */
+.hover-grow {
+    transition: transform 0.3s;
+}
+
+.hover-grow:hover {
+    transform: scale(1.1) rotate(-2deg);
+    background: var(--accent-color);
+    color: white;
+}
+
+/* GALLERY SECTION */
+.gallery-section {
+    position: relative;
+    padding: 5rem 2rem;
+    background-color: var(--bg-gallery);
+    overflow: hidden;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    perspective: 1000px;
+    /* For 3D rotation effects */
+}
+
+.gallery-item {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: #fff;
+    padding: 10px 10px 40px 10px;
+    /* Polaroid style bottom padding */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, z-index 0s;
+    cursor: pointer;
+    transform-style: preserve-3d;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(80%) sepia(20%);
+    transition: filter 0.3s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    /* Override inline random rotation on hover */
+    z-index: 100;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+.gallery-item:hover img {
+    filter: grayscale(0%) contrast(1.1);
+}
+
+/* TAPE DECORATION */
+.tape-corner {
+    position: absolute;
+    width: 40px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.4);
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+    backdrop-filter: blur(2px);
+    z-index: 10;
+}
+
+/* FOOTER SECTION */
+.footer-section {
+    background-color: var(--bg-footer);
+    min-height: 50vh;
+    text-align: center;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+
+    /* HERO FIXES */
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 5rem;
+    }
+
+    .hero-left,
+    .hero-right {
+        width: 100%;
+        align-items: center;
+    }
+
+    .big-title {
+        font-size: 4rem;
+        /* Smaller title */
+    }
+
+    .intro-text {
+        margin-left: 0;
+        max-width: 100%;
+    }
+
+    /* SKILLS FIXES */
+    .sticker-grid {
+        padding: 2rem;
+        gap: 1rem;
+    }
+
+    .block-text {
+        font-size: 3rem !important;
+    }
+
+    /* GALLERY FIXES */
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        /* Single column */
+        gap: 3rem;
+    }
+
+    .gallery-item {
+        margin: 0 auto;
+        /* Center items */
+        width: 80%;
+        /* not full width */
+        transform: none !important;
+        /* Reset random rotations for cleaner vertical scroll, or keep them subtle */
+    }
+
+    /* BLUEPRINT FIX */
+    .paper-sheet {
+        width: 95%;
+        margin: 0 auto;
+    }
+}
