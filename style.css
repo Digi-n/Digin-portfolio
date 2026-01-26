@@ -591,54 +591,131 @@ section {
     .hero {
         grid-template-columns: 1fr;
         text-align: center;
-        padding-top: 5rem;
+        padding-top: 6rem;
+        gap: 4rem;
     }
 
     .hero-left,
     .hero-right {
         width: 100%;
         align-items: center;
+        position: relative;
+    }
+
+    /* Adjust decorative elements in Hero to not overlap content */
+    .hero-left .sticker.absolute {
+        top: -30px !important;
+        left: 50% !important;
+        transform: translateX(-50%) rotate(-5deg) !important;
+        font-size: 0.9rem;
+    }
+
+    .hero-left .handwritten.absolute {
+        bottom: -40px !important;
+        right: auto !important;
+        left: 50% !important;
+        transform: translateX(-50%) rotate(-5deg) !important;
+        width: 100%;
+        text-align: center;
+        font-size: 2rem !important;
+    }
+
+    .hero-left svg.absolute {
+        right: 10px !important;
+        top: 0 !important;
+    }
+
+    .polaroid {
+        transform: rotate(2deg);
+        /* Reset large rotation */
+        margin: 0 auto;
+    }
+
+    .polaroid img {
+        width: 100%;
+        max-width: 280px;
+        /* Ensure it fits on small phones */
+        height: auto;
     }
 
     .big-title {
-        font-size: 4rem;
-        /* Smaller title */
+        font-size: 3.5rem;
+        /* Smaller title to prevent overflow */
+        word-break: break-word;
+        line-height: 1;
     }
 
     .intro-text {
         margin-left: 0;
         max-width: 100%;
+        padding: 1rem;
+        font-size: 1rem;
     }
 
     /* SKILLS FIXES */
-    .sticker-grid {
-        padding: 2rem;
-        gap: 1rem;
+    #skills {
+        padding-top: 4rem !important;
     }
 
-    .block-text {
+    .skills-header h2 {
         font-size: 3rem !important;
+    }
+
+    .skills-container-grid {
+        padding: 1rem;
+        gap: 1.5rem;
+    }
+
+    .skill-card {
+        min-width: 100%;
+        /* Full width cards on mobile */
+        max-width: 100%;
+    }
+
+    /* EXPERIENCE FIXES */
+    .paper-sheet {
+        width: 95%;
+        margin: 0 auto;
+        padding: 1.5rem;
+    }
+
+    .paper-content h3 {
+        font-size: 1.8rem !important;
+    }
+
+    .job-entry h4 {
+        font-size: 1.2rem !important;
     }
 
     /* GALLERY FIXES */
     .gallery-grid {
         grid-template-columns: 1fr;
-        /* Single column */
         gap: 3rem;
+        padding: 0 1rem;
     }
 
     .gallery-item {
         margin: 0 auto;
-        /* Center items */
-        width: 80%;
-        /* not full width */
+        width: 100%;
+        max-width: 350px;
         transform: none !important;
-        /* Reset random rotations for cleaner vertical scroll, or keep them subtle */
+        /* Reset random rotations */
     }
 
-    /* BLUEPRINT FIX */
-    .paper-sheet {
-        width: 95%;
-        margin: 0 auto;
+    .gallery-section h2 {
+        font-size: 3rem !important;
+    }
+
+    /* FOOTER FIXES */
+    .footer-section h2 {
+        font-size: 3.5rem !important;
+        /* Prevent "LET'S WORK" overflow */
+    }
+
+    .theme-toggle-btn {
+        top: 1rem;
+        right: 1rem;
+        width: 40px;
+        height: 40px;
     }
 }
