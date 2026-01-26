@@ -589,86 +589,112 @@ section {
 
     /* HERO FIXES */
     .hero {
-        grid-template-columns: 1fr;
+        display: flex;
+        /* Use flex instead of grid for better control */
+        flex-direction: column;
         text-align: center;
-        padding-top: 6rem;
-        gap: 4rem;
+        padding-top: 8rem;
+        /* More space at top */
+        gap: 3rem;
     }
 
-    .hero-left,
-    .hero-right {
+    .hero-left {
         width: 100%;
+        display: flex;
+        flex-direction: column;
+        /* Stack items */
         align-items: center;
         position: relative;
     }
 
-    /* Adjust decorative elements in Hero to not overlap content */
+    /* Convert absolute elements to static block elements on mobile */
     .hero-left .sticker.absolute {
-        top: -30px !important;
-        left: 50% !important;
-        transform: translateX(-50%) rotate(-5deg) !important;
-        font-size: 0.9rem;
+        position: static !important;
+        transform: rotate(-5deg) !important;
+        margin-bottom: 1rem;
+        align-self: center;
+        top: auto !important;
+        left: auto !important;
     }
 
     .hero-left .handwritten.absolute {
-        bottom: -40px !important;
+        position: static !important;
+        transform: rotate(-5deg) !important;
+        margin-top: 2rem;
+        bottom: auto !important;
         right: auto !important;
-        left: 50% !important;
-        transform: translateX(-50%) rotate(-5deg) !important;
-        width: 100%;
-        text-align: center;
+        left: auto !important;
+        width: auto;
         font-size: 2rem !important;
+        text-align: center;
     }
 
+    /* Keep the sun icon absolute but moved safely */
     .hero-left svg.absolute {
-        right: 10px !important;
+        right: 1rem !important;
         top: 0 !important;
     }
 
     .polaroid {
         transform: rotate(2deg);
-        /* Reset large rotation */
         margin: 0 auto;
+        order: 2;
+        /* Ensure order if cleaner */
     }
 
     .polaroid img {
         width: 100%;
         max-width: 280px;
-        /* Ensure it fits on small phones */
         height: auto;
     }
 
+    .hero-right {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+
     .big-title {
-        font-size: 3.5rem;
-        /* Smaller title to prevent overflow */
-        word-break: break-word;
+        font-size: 3rem;
         line-height: 1;
+        margin-bottom: 1rem;
     }
 
     .intro-text {
         margin-left: 0;
-        max-width: 100%;
-        padding: 1rem;
+        max-width: 90%;
+        padding: 1.5rem;
         font-size: 1rem;
     }
 
     /* SKILLS FIXES */
     #skills {
-        padding-top: 4rem !important;
+        padding-top: 2rem !important;
+    }
+
+    /* Adjust huge blocked text on mobile */
+    .block-text {
+        font-size: 2.5rem !important;
     }
 
     .skills-header h2 {
-        font-size: 3rem !important;
+        font-size: 2.5rem !important;
+    }
+
+    .card-header h3 {
+        font-size: 1.2rem !important;
+        /* Fix overlapping DEVELOPMENT text */
     }
 
     .skills-container-grid {
         padding: 1rem;
-        gap: 1.5rem;
+        gap: 2rem;
     }
 
     .skill-card {
         min-width: 100%;
-        /* Full width cards on mobile */
         max-width: 100%;
     }
 
@@ -676,7 +702,7 @@ section {
     .paper-sheet {
         width: 95%;
         margin: 0 auto;
-        padding: 1.5rem;
+        padding: 1rem;
     }
 
     .paper-content h3 {
@@ -699,17 +725,15 @@ section {
         width: 100%;
         max-width: 350px;
         transform: none !important;
-        /* Reset random rotations */
     }
 
     .gallery-section h2 {
-        font-size: 3rem !important;
+        font-size: 2.5rem !important;
     }
 
     /* FOOTER FIXES */
     .footer-section h2 {
-        font-size: 3.5rem !important;
-        /* Prevent "LET'S WORK" overflow */
+        font-size: 2.5rem !important;
     }
 
     .theme-toggle-btn {
